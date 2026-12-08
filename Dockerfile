@@ -1,48 +1,32 @@
 # syntax = docker/dockerfile:1
 
-# Adjust NODE_VERSION as desired
 ARG NODE_VERSION=22.21.1
 FROM node:${NODE_VERSION}-slim AS base
 
-LABEL fly_launch_runtime="Svelte"
+LABEL fly_launch_runtime="SvelteKit"
 
-# Astro app lives here
 WORKDIR /app
-
-# Set production environment
 ENV NODE_ENV="production"
-
-# Install pnpm
-ARG PNPM_VERSION=latest
 RUN corepack enable
 
-# Throw-away build stage to reduce size of final image
+
+# Build stage
 FROM base AS build
 
-# Install packages needed to build node modules
-RUN apt-get update -qq && \
-  apt-get install --no-install-recommends -y build-essential node-gyp pkg-config python-is-python3
-
-# Install node modules
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod=false
 
-# Copy application code
 COPY . .
-
-# Build application
-RUN pnpm run build
-
-# Remove development dependencies
-RUN pnpm prune --prod
+RUN pnpm run build && pnpm prune --prod
 
 
-# Final stage for app image
-FROM nginx
+# Runtime stage: adapter-node output
+FROM base
 
-# Copy built application
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/build /app/build
+COPY --from=build /app/node_modules /app/node_modules
+COPY --from=build /app/package.json /app/package.json
 
-# Start the server by default, this can be overwritten at runtime
-EXPOSE 80
-CMD [ "/usr/sbin/nginx", "-g", "daemon off;" ]
+ENV PORT=3000
+EXPOSE 3000
+CMD [ "node", "build" ]
