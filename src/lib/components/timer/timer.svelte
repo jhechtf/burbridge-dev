@@ -54,7 +54,7 @@
 			left: 3px;
 			right: 3px;
 
-			animation: move 3s linear forwards running;
+			animation: move calc(var(--wait-time) * 1s) linear forwards running;
 			animation-play-state: var(--running-state);
 		}
 	}

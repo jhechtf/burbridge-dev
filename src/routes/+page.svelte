@@ -1,8 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
-	import Timer from '../lib/components/timer/timer.svelte';
+	import Timer from '$components/timer/timer.svelte';
+	import Projects from '$components/projects/projects.svelte';
+	import Socials from '$components/socials/socials.svelte';
+	import Footer from '$components/footer/footer.svelte';
+	import type { PageProps } from './$types';
 
+	let { data }: PageProps = $props();
+
+	const SUBTITLE_SECONDS = 3;
 	const subtitles = [
 		'Cat Wrangler',
 		'Vibe Code Janitor',
@@ -10,6 +17,7 @@
 		'Software Engineer',
 		'Nerd Doing Nerd Things'
 	];
+
 	const seen = new SvelteSet<string>();
 	let timer: ReturnType<typeof setTimeout> | null = null;
 	let current = $state('');
@@ -23,7 +31,7 @@
 			current = tmp;
 			seen.add(current);
 
-			timer = setTimeout(timeoutFn, 3000);
+			timer = setTimeout(timeoutFn, SUBTITLE_SECONDS * 1000);
 		}
 	}
 
@@ -43,7 +51,7 @@
 >
 	<h1 class="font-mono text-5xl font-bold">Jim Burbridge</h1>
 	<h2 class="text-2xl font-semibold text-current/70">
-		<Timer time={3} />{current}
+		{#key current}<Timer time={SUBTITLE_SECONDS} />{/key}{current}
 	</h2>
 
 	<div class="flex gap-3">
@@ -51,3 +59,7 @@
 		><button>Functional</button>
 	</div>
 </div>
+
+<Projects projects={data.projects} />
+<Socials />
+<Footer />
