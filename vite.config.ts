@@ -2,9 +2,12 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
+import { mdsvex } from 'mdsvex';
 
 export default defineConfig({
-	plugins: [sveltekit(), tailwindcss()],
+	// Blog posts in src/content/posts are Markdown compiled by mdsvex, so they can
+	// import and render Svelte components (see src/lib/embeds).
+	plugins: [mdsvex({ extensions: ['.md'] }), sveltekit(), tailwindcss()],
 
 	test: {
 		expect: { requireAssertions: true },

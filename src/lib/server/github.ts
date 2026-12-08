@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private';
+import { FEATURED_REPOS, SITE } from '$lib/content/site';
 
 export interface Project {
 	id: number;
@@ -8,6 +9,11 @@ export interface Project {
 	homepage: string | null;
 	openIssues: number;
 	forks: number;
+	language: string | null;
+	topics: string[];
+	stars: number;
+	/** ISO timestamp of the last push. */
+	pushedAt: string;
 }
 
 interface GitHubRepo {
@@ -19,9 +25,13 @@ interface GitHubRepo {
 	open_issues_count: number;
 	forks: number;
 	fork: boolean;
+	language: string | null;
+	topics?: string[];
+	stargazers_count: number;
+	pushed_at: string;
 }
 
-const USERNAME = 'jhechtf';
+const USERNAME = SITE.githubUser;
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 let cache: { projects: Project[]; expires: number } | null = null;
@@ -51,17 +61,24 @@ export async function getProjects(fetcher: typeof fetch = fetch): Promise<Projec
 		if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
 
 		const repos: GitHubRepo[] = await res.json();
-		const projects = repos
-			.filter((r) => !r.fork)
-			.map((r) => ({
-				id: r.id,
-				name: r.name,
-				description: r.description,
-				url: r.html_url,
-				homepage: r.homepage || null,
-				openIssues: r.open_issues_count,
-				forks: r.forks
-			}));
+		const projects = orderFeatured(
+			repos
+				.filter((r) => !r.fork)
+				.map((r) => ({
+					id: r.id,
+					name: r.name,
+					description: r.description,
+					url: r.html_url,
+					homepage: r.homepage || null,
+					openIssues: r.open_issues_count,
+					forks: r.forks,
+					language: r.language,
+					topics: r.topics ?? [],
+					stars: r.stargazers_count,
+					pushedAt: r.pushed_at
+				})),
+			FEATURED_REPOS
+		);
 
 		cache = { projects, expires: Date.now() + CACHE_TTL_MS };
 		return projects;
@@ -69,4 +86,17 @@ export async function getProjects(fetcher: typeof fetch = fetch): Promise<Projec
 		console.error('Failed to load GitHub projects:', err);
 		return cache?.projects ?? [];
 	}
+}
+
+/** Moves the named repos to the front, in the given order; the rest keep their order. */
+export function orderFeatured(projects: Project[], featured: readonly string[]): Project[] {
+	if (featured.length === 0) return projects;
+	const rank = (p: Project) => {
+		const i = featured.indexOf(p.name);
+		return i === -1 ? featured.length : i;
+	};
+	return projects
+		.map((p, i) => ({ p, i }))
+		.sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+		.map(({ p }) => p);
 }

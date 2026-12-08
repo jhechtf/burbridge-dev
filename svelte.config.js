@@ -3,10 +3,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	extensions: ['.svelte'],
-	// Consult https://kit.svelte.dev/docs/integrations#preprocessors
-	// for more information about preprocessors
-	preprocess: vitePreprocess(),
+	// .md is compiled by the mdsvex Vite plugin (vite.config.ts), then by Svelte.
+	extensions: ['.svelte', '.md'],
+	preprocess: [vitePreprocess()],
 
 	compilerOptions: {
 		experimental: {

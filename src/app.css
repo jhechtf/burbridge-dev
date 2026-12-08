@@ -1,3 +1,99 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
+@theme {
+	--font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Plain edition (Figma: "burbridge.dev · IBM Plex Sans") */
+	--color-site-bg: #111a15;
+	--color-site-hero: #19271e;
+	--color-site-raised: #293e2d;
+	--color-site-raised-line: #496044;
+	--color-site-card: #223226;
+	--color-site-card-2: #242f25;
+	--color-site-card-3: #2a3b2a;
+	--color-site-about: #1c2b20;
+	--color-site-inset: #101c15;
+	--color-site-fg: #e6ede1;
+	--color-site-muted: #a7b5a1;
+	--color-site-accent: #bddcae;
+	--color-site-on-accent: #1a2a1e;
+	--color-site-line: #3b4d3d;
+	--color-site-chip: #485c44;
+
+	/* Terminal edition (Figma: "Developer website · Terminal edition") */
+	--color-term-bg: #111411;
+	--color-term-window: #171b17;
+	--color-term-title: #222822;
+	--color-term-side: #191f19;
+	--color-term-panel: #1d241d;
+	--color-term-help: #1c251b;
+	--color-term-help-line: #536b45;
+	--color-term-select: #2b3926;
+	--color-term-key-line: #4b6340;
+	--color-term-line: #354033;
+	--color-term-line-2: #3e5137;
+	--color-term-edge: #455044;
+	--color-term-fg: #e6ebdc;
+	--color-term-muted: #9aa793;
+	--color-term-soft: #a7b49f;
+	--color-term-dim: #74836f;
+	--color-term-accent: #c0e994;
+	--color-term-on-accent: #172014;
+	--color-term-status-fg: #25351c;
+	--color-term-warm: #eab68a;
+	--color-term-warm-bg: #29271f;
+	--color-term-warm-line: #78664a;
+
+	--animate-blink: blink 1.1s steps(1) infinite;
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+	}
+
+	body {
+		@apply font-sans antialiased;
+	}
+}
+
+/*
+ * Embeds inside posts read these, so one component looks at home in both
+ * editions. Each edition's post layout overrides them.
+ */
+:root {
+	--embed-fg: var(--color-site-fg);
+	--embed-muted: var(--color-site-muted);
+	--embed-accent: var(--color-site-accent);
+	--embed-surface: var(--color-site-card);
+	--embed-line: var(--color-site-line);
+	--embed-font: var(--font-sans);
+}
+
+.term-theme {
+	--embed-fg: var(--color-term-fg);
+	--embed-muted: var(--color-term-muted);
+	--embed-accent: var(--color-term-accent);
+	--embed-surface: var(--color-term-panel);
+	--embed-line: var(--color-term-line);
+	--embed-font: var(--font-mono);
+}
+
+/* Terminal: the vim-style cursor is just native focus on [data-nav-item]. */
+.term-theme [data-nav-item] {
+	scroll-margin-block: 4rem;
+}
+
+.term-theme [data-nav-item]:focus-visible {
+	outline: 1px solid var(--color-term-accent);
+	outline-offset: 3px;
+	background-color: var(--color-term-select);
+}
