@@ -93,3 +93,8 @@ configs
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# SvelteKit
+.svelte-kit
+/build
+.env
