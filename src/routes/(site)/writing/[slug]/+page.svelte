@@ -78,23 +78,22 @@
 	</ol>
 {/snippet}
 
+{#snippet tocPanel(className: string)}
+	<nav
+		class={['flex flex-col gap-4 rounded-[14px] bg-site-card px-5 py-5', className]}
+		aria-label="Table of contents"
+	>
+		<p class="font-mono text-[10px] tracking-[0.05em] text-site-muted uppercase">Contents</p>
+		{@render tocList(sidebar)}
+	</nav>
+{/snippet}
+
 <svelte:head>
 	<title>{post.title} · {SITE.domain}</title>
 	<meta name="description" content={post.summary} />
 </svelte:head>
 
-<div class="flex flex-col md:flex-row justify-center md:gap-8">
-  {#if sidebar.length > 0}
-    <aside class="order-1 shrink-0 px-6 pb-12 md:order-2 md:w-64 md:px-0 md:pt-12">
-      <nav
-        class="sticky top-6 flex flex-col gap-4 rounded-[14px] bg-site-card px-5 py-5"
-        aria-label="Table of contents"
-      >
-        <p class="font-mono text-[10px] tracking-[0.05em] text-site-muted uppercase">Contents</p>
-        {@render tocList(sidebar)}
-      </nav>
-    </aside>
-  {/if}
+<div class="flex justify-center md:gap-8">
 	<article class="min-w-0 px-6 pt-12 pb-18">
 		<a
 			href={resolve('/writing')}
@@ -113,10 +112,20 @@
 				<time datetime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read
 			</p>
 		</header>
+		{#if sidebar.length > 0}
+			<!-- Mobile: inline after the post header. -->
+			{@render tocPanel('mb-10 md:hidden')}
+		{/if}
 		<div class="prose-site prose max-w-[75ch]" bind:this={el}>
 			<data.content />
 		</div>
 	</article>
+	{#if sidebar.length > 0}
+		<!-- Desktop: sticky sidebar beside the post. -->
+		<aside class="hidden w-64 shrink-0 pt-12 md:block">
+			{@render tocPanel('sticky top-6')}
+		</aside>
+	{/if}
 </div>
 
 <style>
