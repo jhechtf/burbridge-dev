@@ -5,9 +5,9 @@
 
 export const SITE = {
 	name: 'Jim Burbridge',
-	domain: 'burbridge.dev',
+	domain: 'jim.burbridge.dev',
 	tagline: 'A small, independent corner of the web.',
-	url: 'https://burbridge.dev',
+	url: 'https://jim.burbridge.dev',
 	// TODO: confirm the public contact address before launch.
 	email: 'hello@burbridge.dev',
 	githubUser: 'jhechtf'
