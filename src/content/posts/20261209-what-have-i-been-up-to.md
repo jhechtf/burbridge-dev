@@ -37,7 +37,7 @@ that Yahoo Finance had acquired a company called CommonStock.
 ### CommonStock?
 
 I've never been a big "stocks" guy -- couldn't tell you why. You'd think it would
-right up my alley; in fact over my time I've had quite a few people tell me exactly
+be right up my alley; in fact over my time I've had quite a few people tell me exactly
 that. CommonStock was a platform for communicating with other people who could
 link their stock portfolios and post and comment to one another. A bit of a social
 network but solely for stocks and finance.
@@ -156,7 +156,7 @@ with his original mission under his new boss and he wasn't here for an "eventual
 he was here for a more "in the next X months."
 
 When he left we got moved to a new director. He was very down with our new-ish team
-and it's mission. The biggest issue with our new boss was that he is a **_very_** busy
+and its mission. The biggest issue with our new boss was that he is a **_very_** busy
 man. He had his hands in almost any initiative going on at the time. This meant
 that he himself was pushing for DevX to own things that we simply did not have the
 time to own, at least not properly.
@@ -174,7 +174,7 @@ I would be of better use managing people instead of managing code, and also beca
 our team needed someone to be the point of contact for anything we _did_ own.
 
 Lead was a good middle ground -- I still got to push out code, but I was also the
-"the guy" to talk to or add to meetings, leaving the other engineer free to focus
+"guy" to talk to or add to meetings, leaving the other engineer free to focus
 on his work. I was still new to this, so I won't pretend like I was great at it immediately.
 
 This did come with some downsides though, namely being that I found myself in _so many_
