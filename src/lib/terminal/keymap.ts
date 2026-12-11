@@ -7,6 +7,9 @@
  *
  * Moving "to" an item focuses it, so Enter activates it natively and the
  * `focus-visible` style is the highlight. No hidden cursor state to drift.
+ *
+ * Reading pages also mark their long-form text with `data-nav-read`. There
+ * j / k scroll a line at a time instead, see `readLine`.
  */
 
 export interface KeymapActions {
@@ -68,6 +71,45 @@ export function moveSection(root: HTMLElement, delta: 1 | -1) {
 	go(sections[target][0], 'center');
 }
 
+/** Fallback scroll step when the reading region's line-height is `normal`. */
+const DEFAULT_LINE_PX = 24;
+/** Slack for sub-pixel scroll positions when checking the ends. */
+const EDGE_PX = 2;
+
+/** The long-form text on reading pages (a post), marked with `data-nav-read`. */
+function readRegion(root: HTMLElement): HTMLElement | null {
+	return root.querySelector<HTMLElement>('[data-nav-read]');
+}
+
+function lineHeight(el: HTMLElement): number {
+	const px = parseFloat(getComputedStyle(el).lineHeight);
+	return Number.isFinite(px) && px > 0 ? px : DEFAULT_LINE_PX;
+}
+
+/**
+ * j / k on a reading page. Scrolls a line at a time, like vim's j / k.
+ * Once focus is on a nav item (after J, or after j at the bottom), it moves
+ * between items. k on the first item goes back to scrolling.
+ */
+export function readLine(root: HTMLElement, scroller: HTMLElement, delta: 1 | -1) {
+	const read = readRegion(root);
+	if (!read) return moveItem(root, delta);
+
+	const items = navItems(root);
+	const current = currentItem(root);
+	const index = current ? items.indexOf(current) : -1;
+
+	if (index !== -1) {
+		if (delta < 0 && index === 0) current!.blur();
+		else return moveItem(root, delta);
+	} else if (delta > 0) {
+		const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - EDGE_PX;
+		if (atBottom && items.length > 0) return go(items[0]);
+	}
+
+	scroller.scrollBy({ top: delta * lineHeight(read) });
+}
+
 export function isEditable(target: EventTarget | null): boolean {
 	if (!(target instanceof HTMLElement)) return false;
 	return (
@@ -110,11 +152,15 @@ export function createKeymap(actions: KeymapActions) {
 			return;
 		}
 
+		const scroller = actions.scroller();
+		const line = (delta: 1 | -1) =>
+			scroller ? readLine(root, scroller, delta) : moveItem(root, delta);
+
 		switch (e.key) {
 			case 'j':
-				return handled(() => moveItem(root, 1));
+				return handled(() => line(1));
 			case 'k':
-				return handled(() => moveItem(root, -1));
+				return handled(() => line(-1));
 			case 'J':
 			case ']':
 				return handled(() => moveSection(root, 1));
