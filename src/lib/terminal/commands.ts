@@ -89,7 +89,10 @@ const COMMANDS: Command[] = [
 				...COMMANDS.filter((c) => !c.hidden).map((c) => ({
 					text: `  ${(c.usage ?? c.name).padEnd(16)}${c.summary}`
 				})),
-				{ text: 'keys: j/k items · J/K sections · / search · : command · Esc back', tone: 'muted' }
+				{
+					text: 'keys: j/k items (lines in a post) · J/K sections · / search · : command · Esc back',
+					tone: 'muted'
+				}
 			],
 			effect: 'help'
 		})

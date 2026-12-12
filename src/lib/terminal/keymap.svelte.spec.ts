@@ -82,3 +82,50 @@ describe('keymap', () => {
 		expect(actions.search).toHaveBeenCalledOnce();
 	});
 });
+
+describe('keymap on a reading page', () => {
+	let scroller: HTMLElement;
+	let scrollBy: ReturnType<typeof vi.fn>;
+
+	const setScroll = (top: number, height = 1000, client = 200) => {
+		Object.defineProperty(scroller, 'scrollTop', { value: top, configurable: true });
+		Object.defineProperty(scroller, 'scrollHeight', { value: height, configurable: true });
+		Object.defineProperty(scroller, 'clientHeight', { value: client, configurable: true });
+	};
+
+	beforeEach(() => {
+		root.innerHTML = `
+			<div data-nav-read style="line-height: 20px">long text</div>
+			<nav data-nav-section>
+				<a href="#up" data-nav-item data-testid="up">up</a>
+				<a href="#older" data-nav-item data-testid="older">older</a>
+			</nav>
+		`;
+		scroller = document.createElement('div');
+		scrollBy = vi.fn();
+		scroller.scrollBy = scrollBy as unknown as HTMLElement['scrollBy'];
+		setScroll(0);
+		actions.scroller = () => scroller;
+		onKeydown = createKeymap(actions);
+	});
+
+	it('scrolls a line with j and k', () => {
+		press('j');
+		expect(scrollBy).toHaveBeenLastCalledWith({ top: 20 });
+		press('k');
+		expect(scrollBy).toHaveBeenLastCalledWith({ top: -20 });
+		expect(document.activeElement).toBe(document.body);
+	});
+
+	it('moves onto the nav links at the bottom, and back to scrolling with k', () => {
+		setScroll(800);
+		press('j');
+		expect(active()).toBe('up');
+		press('j');
+		expect(active()).toBe('older');
+		press('k');
+		press('k');
+		expect(document.activeElement).toBe(document.body);
+		expect(scrollBy).toHaveBeenLastCalledWith({ top: -20 });
+	});
+});

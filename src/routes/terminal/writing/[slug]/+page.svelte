@@ -26,7 +26,7 @@ reading: ${post.readingMinutes} min
 		</p>
 	</header>
 
-	<div class="prose-term prose prose-sm max-w-none font-mono">
+	<div data-nav-read class="prose-term prose prose-sm max-w-none font-mono">
 		<data.content />
 	</div>
 
