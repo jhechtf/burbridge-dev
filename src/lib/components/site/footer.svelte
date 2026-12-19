@@ -19,7 +19,10 @@
 					An interesting idea, a shared rabbit hole, or just a friendly wave.
 				</p>
 			</div>
-			<Link href="mailto:{SITE.email}">Let’s talk ↗</Link>
+			<Link
+				href={`mailto:${SITE.email}?subject=${encodeURIComponent('Chatting')}&body=${encodeURIComponent("What's on your mind?")}`}
+				>Let’s talk ↗</Link
+			>
 		</div>
 
 		<div
