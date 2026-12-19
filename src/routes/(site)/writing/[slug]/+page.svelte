@@ -1,5 +1,5 @@
 <script lang="ts">
-  /* eslint-disable svelte/require-each-key */
+	/* eslint-disable svelte/require-each-key */
 	import { resolve } from '$app/paths';
 	import { formatDate } from '$lib/content/posts';
 	import { SITE } from '$lib/content/site';

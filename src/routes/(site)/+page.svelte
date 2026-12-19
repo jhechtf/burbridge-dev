@@ -19,9 +19,9 @@
 </svelte:head>
 
 <section class="bg-site-hero">
-	<div class={[wrap, 'flex flex-col gap-[66px] pt-19 pb-6']}>
-		<div class="flex flex-col items-center gap-12 lg:flex-row lg:gap-[74px]">
-			<div class="flex min-w-0 flex-1 flex-col gap-[26px]">
+	<div class={[wrap, 'flex flex-col gap-16.5 pt-19 pb-6']}>
+		<div class="flex flex-col items-center gap-12 lg:flex-row lg:gap-18.5">
+			<div class="flex min-w-0 flex-1 flex-col gap-6.5">
 				<p class="font-mono text-[11px] tracking-[0.05em] text-site-fg">
 					JIM BURBRIDGE / DEVELOPER &amp; WRITER
 				</p>
@@ -34,11 +34,14 @@
 					I’m Jim Burbridge. I build for the web and write as I go.<br />
 					Part portfolio, part notebook, always a work in progress.
 				</p>
-				<div class="flex flex-wrap items-center gap-[22px]">
+				<div class="flex flex-wrap items-center gap-5.5">
 					<Link href="#explore">Find your way around ↘</Link>
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- mailto URL -->
-					<a href="mailto:{SITE.email}" class="text-[13px] text-site-fg hover:underline"
-						>Or just say hello ↗</a
+					<a
+						href="mailto:{SITE.email}?subject=Hello&body={encodeURIComponent(
+							"What's on your mind?"
+						)}"
+						class="text-[14px] text-site-fg hover:underline">Or just say hello ↗</a
 					>
 				</div>
 			</div>
@@ -47,7 +50,7 @@
 		<div
 			class="flex items-center font-mono text-[11px] leading-normal tracking-[0.05em] text-site-muted"
 		>
-			<p class="flex-1">BUILT WITH CARE. OPEN TO CURIOSITY.</p>
+			<p class="flex-1">BUILT WITH HUMOR. OPEN TO CURIOSITY.</p>
 			<a href="#explore" class="hidden whitespace-pre hover:text-site-fg sm:inline"
 				>SCROLL TO EXPLORE ↓</a
 			>
